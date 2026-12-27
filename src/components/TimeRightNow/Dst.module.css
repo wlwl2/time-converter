@@ -9,6 +9,13 @@
   position: relative;
 }
 
+.yearSelect {
+  font-size: 16px;
+  background-color: #3d3d3d;
+  color: #EEEEEE;
+  border-radius: 4px;
+}
+
 .timeNow {
   font-size: 40px;
   line-height: 1.4em;
