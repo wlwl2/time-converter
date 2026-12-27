@@ -2,13 +2,38 @@ import React, {Component} from "react"
 import css from "./Dst.module.css"
 import {DateTime, Interval} from "luxon"
 
+// Build the options once so the clock's half-second ticks can reuse them.
+const yearOptions = []
+for (let year = 1900; year <= 2100; year++) {
+  yearOptions.push(<option key={year} value={year}>{year}</option>)
+}
+
+function FebruaryDays ({currentYear}) {
+  const [selectedYear, setSelectedYear] = React.useState(null)
+  const year = selectedYear || currentYear
+  const days = DateTime.utc(year, 2).daysInMonth
+
+  return (
+    <div>
+      February{" "}
+      <select
+        className={css.yearSelect}
+        aria-label="Year for February"
+        value={year}
+        onChange={event => setSelectedYear(Number(event.target.value))}
+      >
+        {yearOptions}
+      </select>{" "}
+      <span role="status">has {days} days.</span>
+    </div>
+  )
+}
+
 class Dst extends Component {
   constructor (props) {
     super(props)
     this.dateNowFormat = "ccc d LLL y"
     this.dstChangeDetection = this.dstChangeDetection.bind(this)
-    this.leapYearMsg = this.leapYearMsg.bind(this)
-    this.state = {}
   }
   
   dstChangeDetection (dstYear, dstChangeTimeZone) {
@@ -64,21 +89,13 @@ class Dst extends Component {
     return finalMessage
   }
   
-  leapYearMsg (time) {
-    if (time.isInLeapYear) {
-      return `February this year has 29 days.`
-    } else {
-      return `February this year has 28 days.`
-    }
-  }
-  
   render () {
     return (
       <section className={css.mainTimeGroup}>
         <div>
-          <div>
-            {this.leapYearMsg(this.props.timeNow)}
-          </div>
+          <FebruaryDays
+            currentYear={this.props.timeNow.setZone(this.props.timeZone).year}
+          />
           <div>
             {this.dstChangeDetection(this.props.timeNow.year, this.props.timeZone)}
           </div>
