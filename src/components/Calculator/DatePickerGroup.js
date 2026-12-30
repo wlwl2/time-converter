@@ -1,4 +1,5 @@
 import React, {Component} from "react"
+import { HourFormatContext } from "../hourFormat"
 import DatePicker from "react-datepicker";
 import { DateTime } from "luxon"
 import css from "./DatePickerGroup.module.css"
@@ -26,11 +27,13 @@ class DatePickerGroup extends Component {
           showTimeInput
           selected={this.props.origin}
           onChange={this.handleChange}
-          dateFormat="d MMM yyyy H:mm"
+          dateFormat={this.context.dateInput}
           />
       </div>
     )
   }
 }
+
+DatePickerGroup.contextType = HourFormatContext
 
 export default DatePickerGroup

@@ -5,3 +5,8 @@
   position: relative;
   z-index: 3;
 }
+
+.hourFormat {
+  display: block;
+  margin: 10px;
+}

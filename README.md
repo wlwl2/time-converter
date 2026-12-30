@@ -2,6 +2,11 @@
 
 An offline web time converter. Built using Gatsby.js, Luxon.js and IANA work.
 
+Use **Hour format** to switch all clocks and date inputs between 24-hour time
+(the default) and 12-hour time with AM/PM. The choice is saved in this browser;
+it does not change any time zone or the instant being converted. After installing
+dependencies, run `node test/hour-formats.js` to check both display formats.
+
 Meant to be a very static site. Only using front-end/client-side/browser 
 features.
 

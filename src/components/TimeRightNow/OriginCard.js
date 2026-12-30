@@ -1,8 +1,9 @@
 import React from "react"
+import { useClockFormat } from "../hourFormat"
 import css from "./OriginCard.module.css"
 
 function OriginCard (props) {
-  const timeNowFormat = "H':'mm':'ss"
+  const timeNowFormat = useClockFormat(true)
   const dateNowFormat = "ccc d LLL y"
   const namedOffsetFormat = "ZZZZZ"
   

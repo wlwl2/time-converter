@@ -1,9 +1,10 @@
 import React from "react"
+import { useClockFormat } from "../hourFormat"
 import css from "./ConvertedTime.module.css"
 import {DateTime} from "luxon"
 
 function ConvertedTime (props) {
-  const timeNowFormat = "H':'mm"
+  const timeNowFormat = useClockFormat(false)
   const dateNowFormat = "ccc d LLL y"
   const namedOffsetFormat = "ZZZZZ"
   
